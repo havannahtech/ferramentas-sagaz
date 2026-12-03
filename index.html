@@ -6,29 +6,40 @@
   <title>Sagaz Motors | Futuro Sustentável</title>
   <meta name="description" content="Central de links da Sagaz Motors – inovação, motos elétricas e sustentabilidade." />
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #000000;
-      --card: #0f0f0f;
-      --primary: #c62828; /* vermelho quase bordô */
+      --bg: #050506;
+      --surface: #0f0f12;
+      --surface-hover: #17171c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 59, 48, 0.48);
+      --primary: #c62828;
       --secondary: #ff3b30;
       --text: #ffffff;
-      --muted: #b0b0b0;
+      --muted: #a8abb3;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #111 0%, #000 60%);
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(198, 40, 40, 0.18) 0%, transparent 70%),
+        radial-gradient(circle at 85% 90%, rgba(255, 59, 48, 0.08) 0%, transparent 50%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -38,201 +49,311 @@
 
     header {
       text-align: center;
-      padding: 3rem 1rem 2rem;
+      padding: 3.5rem 1.25rem 1.75rem;
+    }
+
+    .brand-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     header img {
-      max-width: 220px;
+      max-width: 210px;
       width: 100%;
-      margin-bottom: 1.2rem;
+      height: auto;
+      margin-bottom: 1.1rem;
+      filter: drop-shadow(0 8px 24px rgba(198, 40, 40, 0.25));
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(198, 40, 40, 0.14);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff7a70;
+      margin-bottom: 0.85rem;
     }
 
     header h1 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 35%, #ff6b61 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     header p {
-      margin-top: .5rem;
+      margin-top: 0.45rem;
       color: var(--muted);
-      font-size: .95rem;
+      font-size: 0.95rem;
+      font-weight: 300;
     }
 
     main {
-      max-width: 900px;
+      width: 100%;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 2rem 1rem;
-      display: grid;
-      gap: 2rem;
+      padding: 1.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
-      margin-bottom: 1rem;
       display: flex;
       align-items: center;
-      gap: .5rem;
-      color: var(--primary);
+      gap: 0.55rem;
+      color: #ffffff;
+    }
+
+    .section-title span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .section-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .links {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 1rem;
     }
 
     .card {
-      background: linear-gradient(180deg, #141414, #0a0a0a);
-      border: 1px solid #1e1e1e;
-      border-radius: 14px;
-      padding: 1.2rem;
-      transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+      background: linear-gradient(160deg, var(--surface) 0%, #09090b 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
       display: flex;
       gap: 1rem;
       align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "↗";
+      position: absolute;
+      top: 1rem;
+      right: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      opacity: 0.45;
+      transition: transform 0.22s ease, opacity 0.22s ease, color 0.22s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 25px rgba(198,40,40,0.25);
+      background: linear-gradient(160deg, var(--surface-hover) 0%, #0c0c0f 100%);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 32px rgba(198, 40, 40, 0.2);
+    }
+
+    .card:hover::after {
+      transform: translate(2px, -2px);
+      opacity: 1;
+      color: var(--secondary);
+    }
+
+    .card-promo {
+      border-color: rgba(255, 59, 48, 0.32);
+      background: linear-gradient(160deg, rgba(198, 40, 40, 0.14) 0%, #0b0b0d 100%);
     }
 
     .icon {
-      min-width: 44px;
-      height: 44px;
+      min-width: 46px;
+      height: 46px;
       border-radius: 12px;
-      background: rgba(198,40,40,0.15);
+      background: rgba(198, 40, 40, 0.15);
+      border: 1px solid rgba(255, 59, 48, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding-right: 1.1rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.3rem;
     }
 
     .card h3 {
-      font-size: .95rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      margin-bottom: .3rem;
+      color: #ffffff;
+    }
+
+    .tag-promo {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 59, 48, 0.2);
+      color: #ff8a80;
+      border: 1px solid rgba(255, 59, 48, 0.35);
     }
 
     .card p {
-      font-size: .8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     footer {
       text-align: center;
-      padding: 2rem 1rem 3rem;
+      padding: 1.75rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: .75rem;
+      font-size: 0.78rem;
+      line-height: 1.7;
     }
 
     footer a {
-      color: var(--primary);
-      margin: 0 .4rem;
+      color: #ff6b61;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      transition: color 0.2s ease;
     }
 
-    @media (max-width: 480px) {
-      header h1 { font-size: 1.2rem; }
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 2.5rem 1rem 1.25rem;
+      }
+      .links {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.05rem;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <img src="logo.png" alt="Sagaz Motors Logo" />
-    <h1>Sagaz Motors</h1>
-    <p>Acelerando o Futuro Sustentável</p>
+    <div class="brand-wrap">
+      <img src="logo.png" alt="Sagaz Motors Logo" onerror="this.style.display='none'" />
+      <div class="brand-badge">Central Oficial</div>
+      <h1>Sagaz Motors</h1>
+      <p>Acelerando o Futuro Sustentável</p>
+    </div>
   </header>
 
   <main>
-
     <section>
-      <div class="section-title">🔗 Ferramentas Sagaz</div>
+      <div class="section-header">
+        <div class="section-title"><span class="dot"></span> Ferramentas Sagaz</div>
+        <div class="section-count">7 acessos rápidos</div>
+      </div>
+
       <div class="links">
 
-        <a href="https://havannahtech.github.io/SAGAZLEADS3/" target="_blank" class="card">
+        <a href="https://havannahtech.github.io/SAGAZLEADS3/" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">📈</div>
-          <div>
-            <h3>Sagaz Leads</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Sagaz Leads</h3></div>
             <p>Gestão e captação inteligente de leads para vendas.</p>
           </div>
         </a>
 
-        <a href="https://havannahtech.github.io/PARCELAMENTO-SAGAZ-MOTORS/" target="_blank" class="card">
+        <a href="https://havannahtech.github.io/PARCELAMENTO-SAGAZ-MOTORS/" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">💳</div>
-          <div>
-            <h3>Simulador de Parcelamento</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Simulador de Parcelamento</h3></div>
             <p>Simule planos de pagamento de forma rápida e clara.</p>
           </div>
         </a>
 
-        <a href="https://havannahtech.github.io/simulador-moto-eletrica/" target="_blank" class="card">
-          <div class="icon">⚡</div>
-          <div>
-            <h3>Simulador Moto Elétrica</h3>
-            <p>Compare economia, autonomia e vantagens elétricas.</p>
-          </div>
-        </a>
-
-        <a href="https://havannahtech.github.io/sagaz_whatsapp_blaster/" target="_blank" class="card">
-          <div class="icon">📲</div>
-          <div>
-            <h3>WhatsApp Blaster</h3>
-            <p>Comunicação em escala com eficiência Sagaz.</p>
-          </div>
-        </a>
-
-        <a href="https://havannahtech.github.io/sagazstories/" target="_blank" class="card">
+        <a href="https://havannahtech.github.io/sagazstories/" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">🤳</div>
-          <div>
-            <h3>Sagaz Stories</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Sagaz Stories</h3></div>
             <p>Selfies e stories interativos para engajar clientes.</p>
           </div>
         </a>
 
-        <a href="https://inovabio.my.canva.site/tabela-motors" target="_blank" class="card">
-          <div class="icon">📁</div>
-          <div>
-            <h3>Portfólio</h3>
-            <p>Consulte nossa tabela e linha completa de produtos.</p>
-          </div>
-        </a>
-
-        <a href="https://havannahtech.github.io/Contrato-sagaz/" target="_blank" class="card">
+        <a href="https://havannahtech.github.io/Contrato-sagaz/" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">📄</div>
-          <div>
-            <h3>Contrato Sagaz</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Contrato Sagaz</h3></div>
             <p>Gerador de contratos e formalização de vendas.</p>
           </div>
         </a>
 
-        <a href="https://havannahtech.github.io/OFICINA/" target="_blank" class="card">
+        <a href="https://havannahtech.github.io/CONTRATO-PROMOCIONAL/" target="_blank" rel="noopener noreferrer" class="card card-promo">
+          <div class="icon">📝</div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3>Contrato Sagaz Promocional</h3>
+              <span class="tag-promo">Novo</span>
+            </div>
+            <p>Gerador de contratos para vendas promocionais e condições especiais.</p>
+          </div>
+        </a>
+
+        <a href="https://havannahtech.github.io/OFICINA/" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">🛠️</div>
-          <div>
-            <h3>Oficina & Ordem de Serviço</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Oficina &amp; Ordem de Serviço</h3></div>
             <p>Gerenciamento de manutenção e ordens de serviço.</p>
           </div>
         </a>
 
-        <a href="https://wa.me/c/5521999052694" target="_blank" class="card">
+        <a href="https://wa.me/c/5521999052694" target="_blank" rel="noopener noreferrer" class="card">
           <div class="icon">🛍️</div>
-          <div>
-            <h3>Catálogo WhatsApp</h3>
+          <div class="card-body">
+            <div class="card-title-row"><h3>Catálogo WhatsApp</h3></div>
             <p>Confira nossos veículos e acessórios direto no Zap.</p>
           </div>
         </a>
 
       </div>
     </section>
-
   </main>
 
   <footer>
-    © <span id="year"></span> Sagaz Motors · Todos os direitos reservados<br/>
-    <a href="https://wa.me/5521972871998" target="_blank">WhatsApp</a>
+    © <span id="year"></span> Sagaz Motors · Todos os direitos reservados<br />
+    <a href="https://wa.me/5521972871998" target="_blank" rel="noopener noreferrer">Atendimento via WhatsApp</a>
   </footer>
 
   <script>
